@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>DeDa İngilizce • 1-2-3. Sınıf</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#657089; --line:#e5e9f2;
+    --primary:#5b5bd6; --primary2:#8b5cf6; --ok:#16a34a; --warn:#f59e0b; --bad:#dc2626;
+    --shadow:0 10px 30px rgba(38,45,70,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#eef2ff 0,#f8fafc 28%,#f5f7fb 100%);color:var(--ink)}
+  button,select,input{font:inherit}
+  .app{max-width:1180px;margin:auto;padding:18px 16px 90px}
+  .hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;border-radius:26px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero:after{content:"ABC";position:absolute;right:24px;top:8px;font-size:92px;font-weight:900;opacity:.10;transform:rotate(-8deg)}
+  .brand{font-size:28px;font-weight:900;letter-spacing:-.6px}
+  .tag{opacity:.9;margin-top:5px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+  .pill, .btn{border:0;border-radius:14px;padding:11px 14px;background:white;color:#312e81;font-weight:750;cursor:pointer}
+  .btn.primary{background:#111827;color:white}
+  .btn.soft{background:#eef2ff;color:#3730a3}
+  .btn.good{background:#dcfce7;color:#166534}
+  .btn.warn{background:#fef3c7;color:#92400e}
+  .btn:active{transform:translateY(1px)}
+  select{border:0;border-radius:12px;padding:10px 12px;background:white;color:#312e81;font-weight:700}
+  .gradeTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .gradeTab{border:1px solid var(--line);background:#fff;padding:15px;border-radius:18px;cursor:pointer;font-weight:850;text-align:center;box-shadow:0 4px 14px rgba(20,25,40,.05)}
+  .gradeTab.active{background:#111827;color:white;border-color:#111827}
+  .gradeMeta{display:flex;justify-content:space-between;gap:12px;align-items:end;margin:20px 2px 12px}
+  .gradeMeta h2{margin:0;font-size:25px}
+  .gradeMeta p{margin:4px 0 0;color:var(--muted)}
+  .progressBox{min-width:220px}
+  .progressTrack{height:10px;background:#e7eaf2;border-radius:999px;overflow:hidden}
+  .progressFill{height:100%;background:linear-gradient(90deg,#22c55e,#14b8a6);width:0}
+  .progressText{font-size:12px;color:var(--muted);margin-top:5px;text-align:right}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 20px rgba(30,35,55,.06);cursor:pointer;transition:.15s}
+  .cat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .catIcon{font-size:34px}
+  .catTitle{font-weight:900;margin-top:8px}
+  .catMeta{font-size:13px;color:var(--muted);margin-top:4px}
+  .miniBar{height:7px;background:#eef0f5;border-radius:99px;margin-top:12px;overflow:hidden}
+  .miniBar>span{display:block;height:100%;background:#22c55e}
+  .lesson{display:none}
+  .lesson.show{display:block}
+  .home.hide{display:none}
+  .lessonHeader{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:14px 0}
+  .lessonHeader h2{margin:0}
+  .modeTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .mode{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 13px;cursor:pointer;font-weight:800}
+  .mode.active{background:#111827;color:white}
+  .sectionTitle{font-weight:900;margin:22px 0 10px;font-size:18px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .wordCard{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+  .wordCard.done{outline:2px solid #86efac}
+  .en{font-size:23px;font-weight:900;letter-spacing:-.2px;padding-right:44px}
+  .tr{margin-top:5px;color:#334155;font-weight:650}
+  .phon{margin-top:8px;color:#7c3aed;background:#f5f3ff;display:inline-block;padding:5px 9px;border-radius:9px;font-size:14px;font-weight:800}
+  .speaker{position:absolute;right:12px;top:12px;border:0;width:40px;height:40px;border-radius:12px;background:#eef2ff;cursor:pointer;font-size:20px}
+  .learnBtn{margin-top:12px;border:0;border-radius:10px;background:#f1f5f9;padding:8px 10px;cursor:pointer;font-weight:700;width:100%}
+  .wordCard.done .learnBtn{background:#dcfce7;color:#166534}
+  .sentence{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;position:relative}
+  .sentence .en{font-size:18px}
+  .quizWrap{max-width:720px;margin:18px auto;background:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+  .quizPrompt{font-size:28px;font-weight:950;text-align:center;margin:20px 0 8px}
+  .quizPhon{text-align:center;color:#7c3aed;font-weight:800;margin-bottom:18px}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .answer{border:1px solid var(--line);background:white;border-radius:14px;padding:14px;cursor:pointer;font-weight:800}
+  .answer.correct{background:#dcfce7;border-color:#22c55e;color:#166534}
+  .answer.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+  .quizTop{display:flex;justify-content:space-between;color:var(--muted);font-weight:700}
+  .listenBig{display:block;margin:12px auto;border:0;border-radius:50%;width:72px;height:72px;background:#4f46e5;color:#fff;font-size:30px;cursor:pointer}
+  .note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:13px}
+  .footerNote{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#111827;color:white;padding:12px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+  .profileScreen{position:fixed;inset:0;background:linear-gradient(135deg,#eef2ff,#fdf4ff);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+  .profileScreen.hidden{display:none}
+  .profilePanel{width:min(760px,100%);background:white;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow);text-align:center}
+  .profileTitle{font-size:34px;font-weight:950;margin-bottom:6px}
+  .profileSub{color:var(--muted);margin-bottom:22px}
+  .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .profileCard{border:1px solid var(--line);background:white;border-radius:24px;padding:26px 18px;cursor:pointer;box-shadow:0 8px 22px rgba(30,35,55,.07);transition:.15s}
+  .profileCard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .profileAvatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#eef2ff;font-size:48px}
+  .profileName{font-size:24px;font-weight:950}
+  .profileMeta{color:var(--muted);margin-top:5px;font-size:14px}
+  .currentUser{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:9px 12px;border-radius:13px;font-weight:850}
+  .switchBtn{border:0;border-radius:12px;padding:9px 11px;background:white;color:#312e81;font-weight:800;cursor:pointer}
+  @media(max-width:600px){.profileChoices{grid-template-columns:1fr}.profilePanel{padding:20px}.profileTitle{font-size:28px}}
+
+  .pathBox{background:white;border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0 18px;box-shadow:0 6px 16px rgba(30,35,55,.05)}
+  .pathSteps{display:flex;gap:8px;flex-wrap:wrap}
+  .pathStep{padding:8px 10px;border-radius:999px;background:#f1f5f9;color:#475569;font-weight:800;font-size:13px}
+  .pathStep.active{background:#111827;color:white}
+  .microTabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+  .microBtn{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer}
+  .microBtn.active{background:#4f46e5;color:white;border-color:#4f46e5}
+  .hiddenPhon{display:none}
+  .phonToggle{margin-top:8px;border:0;border-radius:9px;background:#f8fafc;color:#475569;padding:6px 9px;cursor:pointer;font-weight:750;font-size:13px}
+  .startCard{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+  .startWord{font-size:30px;font-weight:950;margin:12px 0}
+  .startHint{color:var(--muted);margin-bottom:14px}
+  .bigChoiceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:720px;margin:18px auto 0}
+  .bigChoice{border:1px solid var(--line);background:white;border-radius:16px;padding:16px;cursor:pointer;font-weight:850;font-size:17px}
+  .stageNav{display:flex;justify-content:space-between;gap:10px;margin:14px 0}
+
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){
+    .app{padding:10px 10px 80px} .hero{border-radius:20px;padding:18px} .brand{font-size:24px}
+    .gradeTabs{gap:6px} .gradeTab{padding:12px 6px;font-size:14px}
+    .gradeMeta{display:block} .progressBox{margin-top:10px;min-width:0}
+    .grid{grid-template-columns:1fr 1fr;gap:9px} .cat{padding:14px;border-radius:16px}
+    .catIcon{font-size:28px} .cards{grid-template-columns:1fr}
+    .answers{grid-template-columns:1fr} .quizWrap{padding:16px;border-radius:18px}
+    .quizPrompt{font-size:24px} .toolbar{gap:7px}
+  }
+
+  /* v4 compact layout: designed to fit a laptop viewport without unnecessary scrolling */
+  .app{max-width:1180px;padding:10px 14px 18px}
+  .hero{padding:14px 18px;border-radius:18px}
+  .hero:after{font-size:68px;right:18px;top:-2px}
+  .brand{font-size:24px}
+  .tag{font-size:13px;margin-top:2px}
+  .toolbar{margin-top:10px;gap:7px}
+  .pill,.btn,.switchBtn{padding:8px 10px;border-radius:10px;font-size:13px}
+  select{padding:7px 9px;font-size:13px}
+  .gradeTabs{margin:10px 0;gap:7px}
+  .gradeTab{padding:10px;border-radius:13px}
+  .gradeMeta{margin:10px 2px 7px}
+  .gradeMeta h2{font-size:21px}
+  .gradeMeta p{font-size:13px}
+  .note{padding:8px 11px;margin:8px 0;font-size:12px}
+  .grid{gap:8px;grid-template-columns:repeat(4,1fr)}
+  .cat{padding:11px;border-radius:14px}
+  .catIcon{font-size:25px}
+  .catTitle{font-size:14px;margin-top:4px}
+  .catMeta{font-size:11px;margin-top:3px}
+  .miniBar{margin-top:7px;height:5px}
+  .footerNote{display:none}
+  .lessonHeader{margin:7px 0}
+  .lessonHeader h2{font-size:20px}
+  .singleMenu{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:7px 0}
+  .singleMenu .mode{padding:8px 6px;font-size:12px;border-radius:10px;white-space:nowrap}
+  .microTabs{margin:6px 0 8px;gap:5px}
+  .microBtn{padding:7px 9px;font-size:12px;border-radius:9px}
+  .sectionTitle{margin:8px 0 6px;font-size:15px}
+  .cards{grid-template-columns:repeat(5,1fr);gap:7px}
+  .wordCard{padding:10px;border-radius:13px;min-height:145px}
+  .wordCard .en{font-size:18px;padding-right:34px}
+  .tr{font-size:13px;margin-top:3px}
+  .phon{font-size:11px;padding:4px 6px;margin-top:5px}
+  .speaker{width:32px;height:32px;border-radius:9px;font-size:16px;right:8px;top:8px}
+  .phonToggle,.learnBtn{padding:6px 7px;font-size:11px;margin-top:6px}
+  .sentence.wordCard{min-height:135px}
+  .sentence .en{font-size:15px}
+  .quizWrap{margin:8px auto;padding:15px;border-radius:16px;max-width:680px}
+  .quizPrompt{font-size:22px;margin:10px 0 6px}
+  .listenBig{width:58px;height:58px;font-size:24px;margin:8px auto}
+  .answers{gap:7px}
+  .answer{padding:10px;border-radius:11px}
+  .startCard{padding:15px;border-radius:16px}
+  .startHint{margin-bottom:6px;font-size:13px}
+  .bigChoiceGrid{gap:7px;margin-top:10px}
+  .bigChoice{padding:11px;border-radius:11px;font-size:14px}
+  @media(max-width:900px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .cards{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:600px){
+    .app{padding:8px 8px 14px}
+    .hero{padding:12px}
+    .toolbar{align-items:stretch}
+    .currentUser{font-size:12px}
+    .singleMenu{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}
+    .wordCard{min-height:0}
+  }
+
+
+  .shortViewport .note{display:none}
+  .shortViewport .gradeMeta p{display:none}
+  .shortViewport .cat{padding:9px}
+  .shortViewport .catIcon{font-size:22px}
+  .shortViewport .catMeta:last-child{display:none}
+
+    .lockNotice{max-width:700px;margin:10px auto;background:#eff6ff;border:1px solid #bfdbfe;border-radius:16px;padding:16px;text-align:center;color:#1e40af;font-weight:800}
+  .doneNotice{max-width:700px;margin:10px auto;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:16px;text-align:center;color:#166534;font-weight:800}
+  .stageProgress{font-size:12px;color:var(--muted);font-weight:800;text-align:center;margin:5px 0 8px}
+  .sentenceFocus{max-width:680px;margin:8px auto}
+  .sentenceFocus .wordCard{min-height:0}
+
+</style>
+</head>
+<body>
+
+<div class="profileScreen" id="profileScreen">
+  <div class="profilePanel">
+    <div class="profileTitle">DeDa İngilizce</div>
+    <div class="profileSub">Kim çalışacak?</div>
+    <div class="profileChoices">
+      <button class="profileCard" onclick="selectProfile('defne')">
+        <div class="profileAvatar">👧</div>
+        <div class="profileName">Defne</div>
+        <div class="profileMeta" id="defneProfileMeta">İlerleme yükleniyor…</div>
+      </button>
+      <button class="profileCard" onclick="selectProfile('damla')">
+        <div class="profileAvatar">👧🏻</div>
+        <div class="profileName">Damla</div>
+        <div class="profileMeta" id="damlaProfileMeta">İlerleme yükleniyor…</div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="app">
+  <header class="hero">
+    <div class="brand">DeDa İngilizce</div>
+    <div class="tag">1 • 2 • 3. sınıf | Kelimeler • Dinleme • Cümleler • Test</div>
+    <div class="toolbar">
+      <span class="currentUser" id="currentUserBadge">👧 Profil</span>
+      <button class="switchBtn" onclick="showProfileScreen()">⇄ Profil Değiştir</button>
+      <span class="pill">🔊 Telaffuz hızı:
+        <select id="rate">
+          <option value="0.72">Yavaş</option>
+          <option value="0.88" selected>Çocuk için uygun</option>
+          <option value="1">Normal</option>
+        </select>
+      </span>
+      <button class="btn" onclick="speak('Hello! Welcome to DeDa English.')">▶ Ses Testi</button>
+      <button class="btn" onclick="resetProgress()">↻ İlerlemeyi Sıfırla</button>
+    </div>
+  </header>
+
+  <main class="home" id="home">
+    <div class="gradeTabs" id="gradeTabs"></div>
+    <div class="gradeMeta">
+      <div><h2 id="gradeTitle"></h2><p id="gradeSubtitle"></p></div>
+      <div class="progressBox">
+        <div class="progressTrack"><div class="progressFill" id="gradeProgress"></div></div>
+        <div class="progressText" id="gradeProgressText"></div>
+      </div>
+    </div>
+    <div class="note">“Öğrendim” işareti yalnızca ilerleme takibi içindir. Dinleme ve test bölümleri bu işaretten bağımsızdır.</div>
+    <div class="grid" id="categoryGrid"></div>
+  </main>
+
+  <section class="lesson" id="lesson">
+    <div class="lessonHeader">
+      <button class="btn soft" onclick="goHome()">← Kategoriler</button>
+      <div style="text-align:right"><h2 id="lessonTitle"></h2><div id="lessonMeta" style="color:var(--muted);font-size:13px"></div></div>
+    </div>
+    <div class="modeTabs singleMenu">
+      <button class="mode active" data-mode="learn" onclick="setMode('learn',this)">1. 👀 Kelimeler</button>
+      <button class="mode" data-mode="listenfirst" onclick="setMode('listenfirst',this)">2. 🎧 Dinleme</button>
+      <button class="mode" data-mode="sentence" onclick="setMode('sentence',this)">3. 💬 Cümleler</button>
+      <button class="mode" data-mode="quiz" onclick="setMode('quiz',this)">4. 🧠 Test</button>
+
+    </div>
+    <div id="lessonContent"></div>
+  </section>
+
+  <div class="footerNote">İlerleme bu cihazın tarayıcısında otomatik saklanır. Ses özelliği tarayıcının İngilizce konuşma motorunu kullanır.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"1": {"title": "1. Sınıf • Hazırlık", "subtitle": "Kulak alışkanlığı, temel kelimeler ve çok kısa kalıplar", "categories": [{"id": "g1_greetings", "title": "Selamlaşma", "icon": "👋", "items": [["Hello", "Merhaba", "he-lo"], ["Hi", "Selam", "hay"], ["Good morning", "Günaydın", "gud mor-ning"], ["Goodbye", "Hoşça kal", "gud-bay"], ["See you", "Görüşürüz", "sii yu"], ["Thank you", "Teşekkür ederim", "tenk yu"], ["Please", "Lütfen", "pliiz"], ["Yes", "Evet", "yes"], ["No", "Hayır", "nou"]], "sentences": [["Hello! My name is Ali.", "Merhaba! Benim adım Ali.", "he-lo! may neym iz a-li"], ["Good morning, teacher.", "Günaydın öğretmenim.", "gud mor-ning, tii-çır"], ["See you tomorrow.", "Yarın görüşürüz.", "sii yu tu-mo-rou"]]}, {"id": "g1_numbers", "title": "Sayılar 1–10", "icon": "🔢", "items": [["One", "Bir", "van"], ["Two", "İki", "tuu"], ["Three", "Üç", "thrii"], ["Four", "Dört", "for"], ["Five", "Beş", "fayv"], ["Six", "Altı", "siks"], ["Seven", "Yedi", "se-vın"], ["Eight", "Sekiz", "eyt"], ["Nine", "Dokuz", "nayn"], ["Ten", "On", "ten"]], "sentences": [["I am seven.", "Ben yedi yaşındayım.", "ay em se-vın"], ["Two apples, please.", "İki elma lütfen.", "tuu ep-ıls pliiz"], ["I have three pencils.", "Üç kalemim var.", "ay hev thrii pen-sıls"]]}, {"id": "g1_colors", "title": "Renkler", "icon": "🎨", "items": [["Red", "Kırmızı", "red"], ["Blue", "Mavi", "blu"], ["Yellow", "Sarı", "ye-lou"], ["Green", "Yeşil", "griin"], ["Orange", "Turuncu", "o-rınc"], ["Purple", "Mor", "pör-pıl"], ["Pink", "Pembe", "pink"], ["Black", "Siyah", "blek"], ["White", "Beyaz", "vayt"], ["Brown", "Kahverengi", "braun"]], "sentences": [["It is red.", "O kırmızı.", "it iz red"], ["My bag is blue.", "Çantam mavi.", "may beg iz blu"], ["I like green.", "Yeşili severim.", "ay layk griin"]]}, {"id": "g1_family", "title": "Aile", "icon": "👨‍👩‍👧‍👦", "items": [["Mother", "Anne", "ma-dır"], ["Father", "Baba", "fa-dır"], ["Sister", "Kız kardeş", "sis-tır"], ["Brother", "Erkek kardeş", "bra-dır"], ["Grandmother", "Büyükanne", "gren-ma-dır"], ["Grandfather", "Büyükbaba", "gren-fa-dır"], ["Family", "Aile", "fe-mi-li"], ["Baby", "Bebek", "bey-bi"]], "sentences": [["This is my mother.", "Bu benim annem.", "dis iz may ma-dır"], ["I have a sister.", "Bir kız kardeşim var.", "ay hev e sis-tır"], ["I love my family.", "Ailemi seviyorum.", "ay lav may fe-mi-li"]]}, {"id": "g1_animals", "title": "Hayvanlar", "icon": "🐶", "items": [["Cat", "Kedi", "ket"], ["Dog", "Köpek", "dog"], ["Bird", "Kuş", "börd"], ["Fish", "Balık", "fiş"], ["Rabbit", "Tavşan", "re-bit"], ["Duck", "Ördek", "dak"], ["Cow", "İnek", "kau"], ["Horse", "At", "hors"]], "sentences": [["It is a cat.", "Bu bir kedi.", "it iz e ket"], ["I like dogs.", "Köpekleri severim.", "ay layk dogs"], ["The bird can fly.", "Kuş uçabilir.", "dı börd ken flay"]]}, {"id": "g1_classroom", "title": "Sınıf Komutları", "icon": "🏫", "items": [["Sit down", "Otur", "sit daun"], ["Stand up", "Ayağa kalk", "stend ap"], ["Listen", "Dinle", "li-sın"], ["Look", "Bak", "luk"], ["Open", "Aç", "ou-pın"], ["Close", "Kapat", "klouz"], ["Come here", "Buraya gel", "kam hir"], ["Be quiet", "Sessiz ol", "bi kuay-ıt"]], "sentences": [["Open your book.", "Kitabını aç.", "ou-pın yor buk"], ["Listen to me.", "Beni dinle.", "li-sın tu mii"], ["Stand up, please.", "Lütfen ayağa kalk.", "stend ap pliiz"]]}]}, "2": {"title": "2. Sınıf", "subtitle": "Temel iletişim, okul, ev, hava, yiyecek ve günlük çevre", "categories": [{"id": "g2_intro", "title": "Tanışma", "icon": "🙂", "items": [["Name", "İsim", "neym"], ["Age", "Yaş", "eyc"], ["Friend", "Arkadaş", "frend"], ["Teacher", "Öğretmen", "tii-çır"], ["Student", "Öğrenci", "stuu-dınt"], ["Nice", "Güzel / hoş", "nays"], ["Meet", "Tanışmak", "miit"], ["Welcome", "Hoş geldin", "vel-kım"]], "sentences": [["What is your name?", "Adın ne?", "vat iz yor neym"], ["My name is Ece.", "Benim adım Ece.", "may neym iz e-ce"], ["How old are you?", "Kaç yaşındasın?", "hau ould ar yu"], ["I am eight years old.", "Sekiz yaşındayım.", "ay em eyt yirs ould"]]}, {"id": "g2_school", "title": "Okul ve Sınıf Eşyaları", "icon": "✏️", "items": [["Book", "Kitap", "buk"], ["Notebook", "Defter", "nout-buk"], ["Pencil", "Kurşun kalem", "pen-sıl"], ["Eraser", "Silgi", "i-rey-sır"], ["Ruler", "Cetvel", "ruu-lır"], ["Bag", "Çanta", "beg"], ["Desk", "Sıra / masa", "desk"], ["Chair", "Sandalye", "çer"], ["Board", "Tahta", "bord"], ["School", "Okul", "skuul"]], "sentences": [["This is my pencil.", "Bu benim kalemim.", "dis iz may pen-sıl"], ["Where is my book?", "Kitabım nerede?", "ver iz may buk"], ["It is on the desk.", "O masanın üstünde.", "it iz on dı desk"]]}, {"id": "g2_days", "title": "Günler ve Zaman", "icon": "📅", "items": [["Monday", "Pazartesi", "man-dey"], ["Tuesday", "Salı", "tyuuz-dey"], ["Wednesday", "Çarşamba", "venz-dey"], ["Thursday", "Perşembe", "thörz-dey"], ["Friday", "Cuma", "fray-dey"], ["Saturday", "Cumartesi", "se-tır-dey"], ["Sunday", "Pazar", "san-dey"], ["Today", "Bugün", "tu-dey"], ["Tomorrow", "Yarın", "tu-mo-rou"]], "sentences": [["Today is Monday.", "Bugün Pazartesi.", "tu-dey iz man-dey"], ["See you on Friday.", "Cuma günü görüşürüz.", "sii yu on fray-dey"], ["What day is it?", "Bugün hangi gün?", "vat dey iz it"]]}, {"id": "g2_body", "title": "Vücudumuz", "icon": "🧍", "items": [["Head", "Baş", "hed"], ["Hair", "Saç", "her"], ["Eye", "Göz", "ay"], ["Ear", "Kulak", "ir"], ["Nose", "Burun", "nouz"], ["Mouth", "Ağız", "mauth"], ["Hand", "El", "hend"], ["Arm", "Kol", "arm"], ["Leg", "Bacak", "leg"], ["Foot", "Ayak", "fut"]], "sentences": [["I have two eyes.", "İki gözüm var.", "ay hev tuu ayz"], ["Touch your nose.", "Burnuna dokun.", "taç yor nouz"], ["My hair is brown.", "Saçım kahverengi.", "may her iz braun"]]}, {"id": "g2_clothes", "title": "Kıyafetler", "icon": "👕", "items": [["T-shirt", "Tişört", "tii-şört"], ["Shirt", "Gömlek", "şört"], ["Trousers", "Pantolon", "trau-zırs"], ["Dress", "Elbise", "dres"], ["Skirt", "Etek", "skört"], ["Shoes", "Ayakkabı", "şuuz"], ["Jacket", "Ceket", "ce-kit"], ["Hat", "Şapka", "het"], ["Socks", "Çorap", "soks"]], "sentences": [["My T-shirt is yellow.", "Tişörtüm sarı.", "may tii-şört iz ye-lou"], ["These are my shoes.", "Bunlar benim ayakkabılarım.", "diiz ar may şuuz"], ["I like this dress.", "Bu elbiseyi seviyorum.", "ay layk dis dres"]]}, {"id": "g2_weather", "title": "Hava Durumu", "icon": "🌦️", "items": [["Sunny", "Güneşli", "sa-ni"], ["Rainy", "Yağmurlu", "rey-ni"], ["Cloudy", "Bulutlu", "klau-di"], ["Windy", "Rüzgârlı", "vin-di"], ["Snowy", "Karlı", "snou-i"], ["Hot", "Sıcak", "hot"], ["Cold", "Soğuk", "kould"], ["Warm", "Ilık", "vorm"]], "sentences": [["It is sunny today.", "Bugün hava güneşli.", "it iz sa-ni tu-dey"], ["It is cold.", "Hava soğuk.", "it iz kould"], ["How is the weather?", "Hava nasıl?", "hau iz dı ve-dır"]]}, {"id": "g2_home", "title": "Evimiz", "icon": "🏠", "items": [["Home", "Ev", "houm"], ["Room", "Oda", "ruum"], ["Kitchen", "Mutfak", "ki-çın"], ["Bedroom", "Yatak odası", "bed-ruum"], ["Bathroom", "Banyo", "bath-ruum"], ["Living room", "Oturma odası", "li-ving ruum"], ["Door", "Kapı", "dor"], ["Window", "Pencere", "vin-dou"], ["Table", "Masa", "tey-bıl"], ["Bed", "Yatak", "bed"]], "sentences": [["This is my room.", "Bu benim odam.", "dis iz may ruum"], ["The cat is in the kitchen.", "Kedi mutfakta.", "dı ket iz in dı ki-çın"], ["Open the window, please.", "Lütfen pencereyi aç.", "ou-pın dı vin-dou pliiz"]]}, {"id": "g2_pets", "title": "Evcil Hayvanlar", "icon": "🐾", "items": [["Pet", "Evcil hayvan", "pet"], ["Puppy", "Yavru köpek", "pa-pi"], ["Kitten", "Yavru kedi", "ki-tın"], ["Parrot", "Papağan", "pe-rıt"], ["Turtle", "Kaplumbağa", "tör-tıl"], ["Hamster", "Hamster", "hem-stır"], ["Small", "Küçük", "smol"], ["Big", "Büyük", "big"], ["Cute", "Sevimli", "kyuut"]], "sentences": [["I have a pet.", "Bir evcil hayvanım var.", "ay hev e pet"], ["My cat is small.", "Kedim küçük.", "may ket iz smol"], ["The puppy is cute.", "Yavru köpek sevimli.", "dı pa-pi iz kyuut"]]}, {"id": "g2_food", "title": "Yiyecek ve İçecek", "icon": "🍎", "items": [["Apple", "Elma", "e-pıl"], ["Banana", "Muz", "be-na-na"], ["Bread", "Ekmek", "bred"], ["Cheese", "Peynir", "çiiz"], ["Milk", "Süt", "milk"], ["Water", "Su", "vo-tır"], ["Juice", "Meyve suyu", "cuus"], ["Egg", "Yumurta", "eg"], ["Cake", "Kek", "keyk"], ["Breakfast", "Kahvaltı", "brek-fıst"]], "sentences": [["I like apples.", "Elmaları severim.", "ay layk e-pıls"], ["I want some water.", "Biraz su istiyorum.", "ay vant sam vo-tır"], ["I have milk for breakfast.", "Kahvaltıda süt içerim.", "ay hev milk for brek-fıst"]]}, {"id": "g2_birthday", "title": "Doğum Günü", "icon": "🎂", "items": [["Birthday", "Doğum günü", "börth-dey"], ["Cake", "Pasta", "keyk"], ["Candle", "Mum", "ken-dıl"], ["Gift", "Hediye", "gift"], ["Party", "Parti", "par-ti"], ["Happy", "Mutlu", "he-pi"], ["Balloon", "Balon", "be-luun"], ["Wish", "Dilek", "viş"]], "sentences": [["Happy birthday!", "Doğum günün kutlu olsun!", "he-pi börth-dey"], ["This is your gift.", "Bu senin hediyen.", "dis iz yor gift"], ["I am nine today.", "Bugün dokuz yaşındayım.", "ay em nayn tu-dey"]]}]}, "3": {"title": "3. Sınıf", "subtitle": "Daha uzun cümleler, tercihler, günlük hayat ve iletişim", "categories": [{"id": "g3_months", "title": "Aylar ve Mevsimler", "icon": "🗓️", "items": [["January", "Ocak", "cen-yu-e-ri"], ["February", "Şubat", "feb-ru-e-ri"], ["March", "Mart", "març"], ["April", "Nisan", "ey-prıl"], ["May", "Mayıs", "mey"], ["June", "Haziran", "cuun"], ["July", "Temmuz", "cu-lay"], ["August", "Ağustos", "o-gıst"], ["September", "Eylül", "sep-tem-bır"], ["October", "Ekim", "ok-tou-bır"], ["November", "Kasım", "no-vem-bır"], ["December", "Aralık", "di-sem-bır"], ["Spring", "İlkbahar", "spring"], ["Summer", "Yaz", "sa-mır"], ["Autumn", "Sonbahar", "o-tım"], ["Winter", "Kış", "vin-tır"]], "sentences": [["My birthday is in May.", "Doğum günüm Mayıs ayında.", "may börth-dey iz in mey"], ["I like summer.", "Yazı severim.", "ay layk sa-mır"], ["Winter is cold.", "Kış soğuktur.", "vin-tır iz kould"]]}, {"id": "g3_subjects", "title": "Okul Dersleri", "icon": "📚", "items": [["Maths", "Matematik", "meths"], ["English", "İngilizce", "ing-liş"], ["Science", "Fen bilimleri", "say-ıns"], ["Art", "Görsel sanatlar", "art"], ["Music", "Müzik", "myu-zik"], ["P.E.", "Beden eğitimi", "pii ii"], ["Lesson", "Ders", "le-sın"], ["Homework", "Ödev", "houm-vörk"]], "sentences": [["My favourite subject is Maths.", "En sevdiğim ders Matematik.", "may fey-vı-rıt sab-cekt iz meths"], ["We have English today.", "Bugün İngilizce dersimiz var.", "vii hev ing-liş tu-dey"], ["I like Science.", "Fen bilimlerini severim.", "ay layk say-ıns"]]}, {"id": "g3_appearance", "title": "Dış Görünüş", "icon": "🪞", "items": [["Tall", "Uzun boylu", "tol"], ["Short", "Kısa boylu", "şort"], ["Young", "Genç", "yang"], ["Old", "Yaşlı", "ould"], ["Long hair", "Uzun saç", "long her"], ["Short hair", "Kısa saç", "şort her"], ["Curly", "Kıvırcık", "kör-li"], ["Straight", "Düz", "streyt"], ["Eyes", "Gözler", "ayz"], ["Glasses", "Gözlük", "gla-sız"]], "sentences": [["She has long hair.", "Onun uzun saçı var.", "şii hez long her"], ["He is tall.", "O uzun boylu.", "hii iz tol"], ["I have brown eyes.", "Kahverengi gözlerim var.", "ay hev braun ayz"]]}, {"id": "g3_personality", "title": "Kişilik", "icon": "🌟", "items": [["Happy", "Mutlu", "he-pi"], ["Funny", "Komik", "fa-ni"], ["Kind", "Nazik", "kaynd"], ["Friendly", "Arkadaş canlısı", "frend-li"], ["Shy", "Utangaç", "şay"], ["Clever", "Akıllı", "kle-vır"], ["Helpful", "Yardımsever", "help-fıl"], ["Brave", "Cesur", "breyv"]], "sentences": [["My friend is funny.", "Arkadaşım komik.", "may frend iz fa-ni"], ["She is very kind.", "O çok nazik.", "şii iz ve-ri kaynd"], ["He is brave.", "O cesur.", "hii iz breyv"]]}, {"id": "g3_routines", "title": "Günlük Rutin", "icon": "⏰", "items": [["Wake up", "Uyanmak", "veyk ap"], ["Get dressed", "Giyinmek", "get drest"], ["Have breakfast", "Kahvaltı yapmak", "hev brek-fıst"], ["Go to school", "Okula gitmek", "gou tu skuul"], ["Have lunch", "Öğle yemeği yemek", "hev lanç"], ["Come home", "Eve gelmek", "kam houm"], ["Do homework", "Ödev yapmak", "duu houm-vörk"], ["Go to bed", "Yatmaya gitmek", "gou tu bed"]], "sentences": [["I wake up at seven.", "Saat yedide uyanırım.", "ay veyk ap et se-vın"], ["I go to school.", "Okula giderim.", "ay gou tu skuul"], ["I do my homework.", "Ödevimi yaparım.", "ay duu may houm-vörk"]]}, {"id": "g3_hobbies", "title": "Hobiler ve Yetenekler", "icon": "⚽", "items": [["Swim", "Yüzmek", "svim"], ["Run", "Koşmak", "ran"], ["Dance", "Dans etmek", "dens"], ["Sing", "Şarkı söylemek", "sing"], ["Draw", "Resim çizmek", "dro"], ["Read", "Okumak", "riid"], ["Play football", "Futbol oynamak", "pley fut-bol"], ["Ride a bike", "Bisiklete binmek", "rayd e bayk"]], "sentences": [["I can swim.", "Yüzebilirim.", "ay ken svim"], ["Can you ride a bike?", "Bisiklete binebilir misin?", "ken yu rayd e bayk"], ["I like drawing.", "Resim çizmeyi severim.", "ay layk dro-ing"]]}, {"id": "g3_farm", "title": "Çiftlik Hayvanları", "icon": "🚜", "items": [["Farm", "Çiftlik", "farm"], ["Cow", "İnek", "kau"], ["Sheep", "Koyun", "şiip"], ["Goat", "Keçi", "gout"], ["Horse", "At", "hors"], ["Chicken", "Tavuk", "çi-kın"], ["Duck", "Ördek", "dak"], ["Donkey", "Eşek", "don-ki"]], "sentences": [["There is a cow.", "Bir inek var.", "der iz e kau"], ["The horse can run.", "At koşabilir.", "dı hors ken ran"], ["I can see three sheep.", "Üç koyun görebiliyorum.", "ay ken sii thrii şiip"]]}, {"id": "g3_clothing", "title": "Kıyafet ve Tercihler", "icon": "👟", "items": [["Wear", "Giymek", "ver"], ["Jeans", "Kot pantolon", "ciinz"], ["Sweater", "Kazak", "sve-tır"], ["Coat", "Mont / kaban", "kout"], ["Boots", "Bot", "buuts"], ["Cap", "Şapka", "kep"], ["Favourite", "En sevilen", "fey-vı-rıt"], ["Comfortable", "Rahat", "kamf-tı-bıl"]], "sentences": [["I like wearing jeans.", "Kot pantolon giymeyi severim.", "ay layk ve-ring ciinz"], ["My favourite colour is blue.", "En sevdiğim renk mavi.", "may fey-vı-rıt ka-lır iz blu"], ["I wear a coat in winter.", "Kışın mont giyerim.", "ay ver e kout in vin-tır"]]}, {"id": "g3_restaurant", "title": "Restoran ve Sipariş", "icon": "🍽️", "items": [["Menu", "Menü", "men-yu"], ["Soup", "Çorba", "suup"], ["Chicken", "Tavuk", "çi-kın"], ["Rice", "Pirinç / pilav", "rays"], ["Salad", "Salata", "se-lıd"], ["Water", "Su", "vo-tır"], ["Hungry", "Aç", "hang-ri"], ["Thirsty", "Susamış", "thörs-ti"], ["Bill", "Hesap", "bil"]], "sentences": [["Can I have some water, please?", "Biraz su alabilir miyim, lütfen?", "ken ay hev sam vo-tır pliiz"], ["I would like chicken and rice.", "Tavuk ve pilav istiyorum.", "ay vud layk çi-kın end rays"], ["I am hungry.", "Açım.", "ay em hang-ri"]]}, {"id": "g3_familylife", "title": "Aile ve Günlük Hayat", "icon": "🏡", "items": [["Cook", "Yemek yapmak", "kuk"], ["Clean", "Temizlemek", "kliin"], ["Work", "Çalışmak", "vörk"], ["Help", "Yardım etmek", "help"], ["Watch TV", "Televizyon izlemek", "voç tii-vii"], ["Read a book", "Kitap okumak", "riid e buk"], ["Play", "Oynamak", "pley"], ["Together", "Birlikte", "tu-ge-dır"]], "sentences": [["My mother can cook.", "Annem yemek yapabilir.", "may ma-dır ken kuk"], ["We play together.", "Birlikte oynarız.", "vii pley tu-ge-dır"], ["I help my family.", "Aileme yardım ederim.", "ay help may fe-mi-li"]]}]}};
+let currentProfile = localStorage.getItem('dedaEnglishCurrentProfile') || null;
+let currentGrade = '1';
+let currentCategory = null;
+let currentMode = 'learn';
+let currentMicro = 0;
+let learned = {};
+let quizState = null;
+
+function profileKey(suffix){
+  return 'dedaEnglishV7_' + currentProfile + '_' + suffix;
+}
+function profileName(id){
+  return id==='defne' ? 'Defne' : 'Damla';
+}
+function loadProfileData(){
+  currentGrade = localStorage.getItem(profileKey('grade')) || '1';
+  learned = JSON.parse(localStorage.getItem(profileKey('learned')) || '{}');
+}
+function saveCurrentProfile(){
+  localStorage.setItem('dedaEnglishCurrentProfile', currentProfile);
+}
+function showProfileScreen(){
+  updateProfileCards();
+  document.getElementById('profileScreen').classList.remove('hidden');
+}
+function selectProfile(id){
+  currentProfile=id;
+  saveCurrentProfile();
+  loadProfileData();
+  document.getElementById('profileScreen').classList.add('hidden');
+  document.getElementById('currentUserBadge').textContent='👧 ' + profileName(id);
+  buildGradeTabs();
+  renderGrade();
+  goHome();
+}
+function profileOverallStats(id){
+  const saved = JSON.parse(localStorage.getItem('dedaEnglishV7_' + id + '_learned') || '{}');
+  let total=0, done=0;
+  Object.values(DATA).forEach(g=>g.categories.forEach(cat=>allCatItems(cat).forEach(it=>{
+    total++;
+    if(saved[itemKey(cat.id,it)]) done++;
+  })));
+  return {done,total,pct:total?Math.round(done*100/total):0};
+}
+function updateProfileCards(){
+  ['defne','damla'].forEach(id=>{
+    const s=profileOverallStats(id);
+    const el=document.getElementById(id+'ProfileMeta');
+    if(el) el.textContent = s.done + ' / ' + s.total + ' öğrenildi • %' + s.pct;
+  });
+}
+
+function allCatItems(cat) {
+  return [
+    ...cat.items.map((x,i)=>({kind:'w', idx:i, en:x[0], tr:x[1], phon:x[2]})),
+    ...cat.sentences.map((x,i)=>({kind:'s', idx:i, en:x[0], tr:x[1], phon:x[2]}))
+  ];
+}
+function itemKey(catId, item) { return catId + ':' + item.kind + ':' + item.idx; }
+function saveProgress() { localStorage.setItem(profileKey('learned'), JSON.stringify(learned)); renderGrade(); updateProfileCards(); }
+function toast(msg) {
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1300);
+}
+function getVoice() {
+  const voices = speechSynthesis.getVoices();
+  return voices.find(v=>/^en-GB/i.test(v.lang)) || voices.find(v=>/^en-US/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang)) || null;
+}
+function speak(text) {
+  if(!('speechSynthesis' in window)) { toast('Bu tarayıcı sesli okuma özelliğini desteklemiyor.'); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-GB';
+  u.rate=parseFloat(document.getElementById('rate').value || '0.88');
+  const v=getVoice(); if(v) u.voice=v;
+  speechSynthesis.speak(u);
+}
+speechSynthesis?.getVoices?.();
+
+function buildGradeTabs() {
+  const wrap=document.getElementById('gradeTabs');
+  wrap.innerHTML=Object.entries(DATA).map(([g,obj])=>`<button class="gradeTab ${g===currentGrade?'active':''}" onclick="selectGrade('${g}')">${g}. Sınıf</button>`).join('');
+}
+function selectGrade(g) {
+  currentGrade=g; localStorage.setItem(profileKey('grade'),g); updateProfileCards();
+if(currentProfile){
+  loadProfileData();
+  document.getElementById('currentUserBadge').textContent='👧 ' + profileName(currentProfile);
+  document.getElementById('profileScreen').classList.add('hidden');
+}
+buildGradeTabs(); renderGrade();
+}
+function gradeStats(g) {
+  let total=0, done=0;
+  DATA[g].categories.forEach(cat=>allCatItems(cat).forEach(it=>{total++; if(learned[itemKey(cat.id,it)]) done++;}));
+  return {total,done,pct:total?Math.round(done*100/total):0};
+}
+function categoryStats(cat) {
+  const items=allCatItems(cat); const done=items.filter(it=>learned[itemKey(cat.id,it)]).length;
+  return {total:items.length,done,pct:items.length?Math.round(done*100/items.length):0};
+}
+function renderGrade() {
+  const d=DATA[currentGrade];
+  document.getElementById('gradeTitle').textContent=d.title;
+  document.getElementById('gradeSubtitle').textContent=d.subtitle;
+  const s=gradeStats(currentGrade);
+  document.getElementById('gradeProgress').style.width=s.pct+'%';
+  document.getElementById('gradeProgressText').textContent=`${s.done} / ${s.total} öğrenildi • %${s.pct}`;
+  document.getElementById('categoryGrid').innerHTML=d.categories.map((cat,i)=>{
+    const cs=categoryStats(cat);
+    return `<div class="cat" onclick="openCategory(${i})">
+      <div class="catIcon">${cat.icon}</div>
+      <div class="catTitle">${cat.title}</div>
+      <div class="catMeta">${cat.items.length} kelime • ${cat.sentences.length} cümle</div>
+      <div class="miniBar"><span style="width:${cs.pct}%"></span></div>
+      <div class="catMeta">%${cs.pct} tamamlandı</div>
+    </div>`;
+  }).join('');
+}
+function openCategory(index) {
+  currentCategory=DATA[currentGrade].categories[index];
+  currentMode='learn';
+  document.getElementById('home').classList.add('hide');
+  document.getElementById('lesson').classList.add('show');
+  document.getElementById('lessonTitle').textContent=currentCategory.icon+' '+currentCategory.title;
+  updateLessonMeta();
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode==='learn'));
+  renderLesson();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome() {
+  document.getElementById('lesson').classList.remove('show');
+  document.getElementById('home').classList.remove('hide');
+  renderGrade();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+
+function categoryWordItems() {
+  return currentCategory.items.map((x,i)=>({kind:'w', idx:i, en:x[0], tr:x[1], phon:x[2]}));
+}
+function categorySentenceItems() {
+  return currentCategory.sentences.map((x,i)=>({kind:'s', idx:i, en:x[0], tr:x[1], phon:x[2]}));
+}
+function wordLearned(idx){
+  return !!learned[currentCategory.id+':w:'+idx];
+}
+function sentenceLearned(idx){
+  return !!learned[currentCategory.id+':s:'+idx];
+}
+function learnedWords(){
+  return categoryWordItems().filter(it=>wordLearned(it.idx));
+}
+function learnedSentences(){
+  return categorySentenceItems().filter(it=>sentenceLearned(it.idx));
+}
+function updateLessonMeta() {
+  const wTotal=currentCategory.items.length;
+  const wLearn=learnedWords().length;
+  const sTotal=currentCategory.sentences.length;
+  const sLearn=learnedSentences().length;
+  document.getElementById('lessonMeta').textContent=`${wLearn}/${wTotal} kelime • ${sLearn}/${sTotal} cümle işaretlendi`;
+}
+function toggleLearn(kind,idx) {
+  const item = kind==='w'
+    ? {kind:'w',idx,en:currentCategory.items[idx][0],tr:currentCategory.items[idx][1],phon:currentCategory.items[idx][2]}
+    : {kind:'s',idx,en:currentCategory.sentences[idx][0],tr:currentCategory.sentences[idx][1],phon:currentCategory.sentences[idx][2]};
+  const k=itemKey(currentCategory.id,item);
+  learned[k]=!learned[k];
+  if(!learned[k]) delete learned[k];
+  localStorage.setItem(profileKey('learned'),JSON.stringify(learned));
+  updateLessonMeta();
+  renderLesson();
+}
+function esc(s) { return s.replace(/'/g,"&#39;").replace(/"/g,"&quot;"); }
+function togglePhon(id,btn){
+  const el=document.getElementById(id);
+  const hidden=el.classList.contains('hiddenPhon');
+  el.classList.toggle('hiddenPhon');
+  btn.textContent=hidden?'Okunuşu gizle':'Okunuşu göster';
+}
+function renderLearn() {
+  const items=categoryWordItems();
+  const words=items.map((it)=>{
+    const x=currentCategory.items[it.idx];
+    const done=wordLearned(it.idx);
+    const pid='phon_w_'+currentCategory.id+'_'+it.idx;
+    return `<div class="wordCard ${done?'done':''}">
+      <button class="speaker" title="Dinle" onclick="speak('${esc(x[0])}')">🔊</button>
+      <div class="en">${x[0]}</div>
+      <div class="tr">${x[1]}</div>
+      <div class="phon hiddenPhon" id="${pid}">🔤 ${x[2]}</div>
+      <button class="phonToggle" onclick="togglePhon('${pid}',this)">Okunuşu göster</button>
+      <button class="learnBtn" onclick="toggleLearn('w',${it.idx})">${done?'✓ Öğrendim':'☆ Öğrendim'}</button>
+    </div>`;
+  }).join('');
+  return `<div class="sectionTitle">Tüm kelimeler</div>
+          <div class="stageProgress">${learnedWords().length}/${items.length} kelime işaretlendi</div>
+          <div class="cards">${words}</div>`;
+}
+function shuffle(a) { return [...a].sort(()=>Math.random()-.5); }
+
+function buildWordListenQuestion(){
+  const items=categoryWordItems();
+  const correct=items[Math.floor(Math.random()*items.length)];
+  const opts=shuffle(items.filter(x=>x.idx!==correct.idx)).slice(0,3);
+  return {kind:'listenfirst',correct,options:shuffle([correct,...opts]),locked:false,count:(quizState?.count||0)+1};
+}
+function renderListenFirst() {
+  if(!quizState || quizState.kind!=='listenfirst') quizState=buildWordListenQuestion();
+  const q=quizState;
+  return `<div class="startCard">
+    <div class="stageProgress">Bu kategorideki tüm kelimeler kullanılabilir</div>
+    <button class="listenBig" onclick="speak('${esc(q.correct.en)}')">🔊</button>
+    <div class="quizPrompt">Hangi kelimeyi duydun?</div>
+    <div class="bigChoiceGrid">
+      ${q.options.map(o=>`<button class="bigChoice" onclick="listenFirstAnswer(${o.idx},this)">${o.tr}</button>`).join('')}
+    </div>
+  </div>`;
+}
+function listenFirstAnswer(idx,btn){
+  if(!quizState || quizState.locked) return;
+  quizState.locked=true;
+  const correct=quizState.correct;
+  document.querySelectorAll('.bigChoice').forEach(b=>{
+    if(b.textContent===correct.tr) b.classList.add('correct');
+  });
+  if(idx!==correct.idx){
+    btn.classList.add('wrong');
+  }
+  setTimeout(()=>{
+    quizState=buildWordListenQuestion();
+    renderLesson();
+    setTimeout(()=>speak(quizState.correct.en),120);
+  },700);
+}
+
+function renderSentences() {
+  const sents=categorySentenceItems().map((it)=>{
+    const x=currentCategory.sentences[it.idx];
+    const done=sentenceLearned(it.idx);
+    const pid='phon_s_'+currentCategory.id+'_'+it.idx;
+    return `<div class="sentence wordCard ${done?'done':''}">
+      <button class="speaker" title="Dinle" onclick="speak('${esc(x[0])}')">🔊</button>
+      <div class="en">${x[0]}</div>
+      <div class="tr">${x[1]}</div>
+      <div class="phon hiddenPhon" id="${pid}">🔤 ${x[2]}</div>
+      <button class="phonToggle" onclick="togglePhon('${pid}',this)">Okunuşu göster</button>
+      <button class="learnBtn" onclick="toggleLearn('s',${it.idx})">${done?'✓ Öğrendim':'☆ Öğrendim'}</button>
+    </div>`;
+  }).join('');
+  return `<div class="sectionTitle">Tüm cümleler</div>
+          <div class="stageProgress">${learnedSentences().length}/${currentCategory.sentences.length} cümle işaretlendi</div>
+          <div class="cards">${sents}</div>`;
+}
+
+function goMode(mode){
+  const btn=document.querySelector(`.mode[data-mode="${mode}"]`);
+  setMode(mode,btn);
+}
+function setMode(mode,btn) {
+  currentMode=mode;
+  document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  quizState=null;
+  renderLesson();
+}
+function buildSentenceQuiz(){
+  const items=categorySentenceItems();
+  const correct=items[Math.floor(Math.random()*items.length)];
+  const opts=shuffle(items.filter(x=>x.idx!==correct.idx)).slice(0,3);
+  return {kind:'sentenceQuiz',correct,options:shuffle([correct,...opts]),locked:false,count:(quizState?.count||0)+1};
+}
+function renderSentenceQuiz(){
+  if(!quizState || quizState.kind!=='sentenceQuiz') quizState=buildSentenceQuiz();
+  const q=quizState;
+  return `<div class="quizWrap">
+    <div class="quizTop"><span>Soru ${q.count}</span><span></span></div>
+    <div class="quizPrompt">${q.correct.en}</div>
+    <button class="btn soft" style="display:block;margin:0 auto 12px" onclick="speak('${esc(q.correct.en)}')">🔊 Dinle</button>
+    <div class="answers">
+      ${q.options.map(o=>`<button class="answer" data-idx="${o.idx}" onclick="sentenceTestAnswer(${o.idx},this)">${o.tr}</button>`).join('')}
+    </div>
+  </div>`;
+}
+function sentenceTestAnswer(idx,btn){
+  if(!quizState || quizState.locked) return;
+  quizState.locked=true;
+  const c=quizState.correct;
+  document.querySelectorAll('.answer').forEach(b=>{
+    if(Number(b.dataset.idx)===c.idx) b.classList.add('correct');
+  });
+  if(idx!==c.idx){
+    btn.classList.add('wrong');
+  }
+  setTimeout(()=>{
+    quizState=buildSentenceQuiz();
+    renderLesson();
+  },700);
+}
+function renderLesson() {
+  const el=document.getElementById('lessonContent');
+  if(currentMode==='learn') el.innerHTML=renderLearn();
+  else if(currentMode==='listenfirst') el.innerHTML=renderListenFirst();
+  else if(currentMode==='sentence') el.innerHTML=renderSentences();
+  else el.innerHTML=renderSentenceQuiz();
+}
+function resetProgress() {
+  if(confirm('Tüm öğrenme işaretleri silinsin mi?')) {
+    learned={};
+    localStorage.removeItem(profileKey('learned'));
+    renderGrade(); updateProfileCards(); toast(profileName(currentProfile)+' işaretleri sıfırlandı.');
+  }
+}
+updateProfileCards();
+if(currentProfile){
+  loadProfileData();
+  document.getElementById('currentUserBadge').textContent='👧 ' + profileName(currentProfile);
+  document.getElementById('profileScreen').classList.add('hidden');
+}
+buildGradeTabs(); renderGrade();
+
+function fitViewport(){
+  const h=window.innerHeight;
+  document.body.classList.toggle('shortViewport', h < 760);
+}
+window.addEventListener('resize', fitViewport);
+fitViewport();
+
+</script>
+</body>
+</html>
